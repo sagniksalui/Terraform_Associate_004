@@ -9,4 +9,9 @@ resource "aws_instance" "amazon_linux_instance" {
       Name = local.instance_names[count.index]
     }
   )
+
+  lifecycle {
+    ignore_changes        = all
+    create_before_destroy = true
+  }
 }
